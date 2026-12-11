@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eeeee7">
+  <meta name="description" content="写一句话，挑一枝花，把一封会盛开的蓝晒花笺寄给在意的人。">
+  <title>见字开花 · Bloom Letters</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="见字开花 · 一封蓝晒花笺">
+  <meta property="og:description" content="把想说的话，和一枝花一起寄出去。">
+  <meta property="og:image" content="https://captaincah.github.io/bloom-letters/cover.jpg">
+  <meta property="og:image:alt" content="纸白色的见字开花题签和深蓝色的花束印相">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23203f6b'/%3E%3Cpath d='M16 16C2 13 7 1 13 6Q16 9 16 15C15 2 28 5 26 11Q25 15 17 16C30 15 28 28 21 26Q17 23 16 17C17 29 4 27 6 21Q8 17 16 16Z' fill='%23f5f2e7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dialog.css">
+  <script src="botanical.js" defer></script>
+  <script src="print.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-mode="compose">
+  <div class="sheet">
+    <header class="masthead">
+      <span class="wordmark" lang="en"><span class="press-flower" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Bloom Letters</span>
+      <span class="imprint">植物蓝晒通信</span>
+    </header>
+    <main class="desk">
+      <div class="introduction">
+        <h1><span>见字</span><span class="title-last">开花<span class="seal" aria-hidden="true">花<br>信</span></span></h1>
+        <p class="intro-copy for-author">把想说的话，和一枝花一起寄出去。</p>
+        <p class="intro-copy for-recipient closed-copy">有人为你留了一枝花。</p>
+        <p class="intro-copy for-recipient open-copy">这一枝花，开给读信的你。</p>
+      </div>
+      <section class="gallery" aria-label="蓝晒花笺">
+        <figure class="mount">
+          <div class="print-face blue-plate">
+              <canvas id="art" width="800" height="1000" role="img" aria-label="由种子生成的蓝晒植物印相，浅色花叶印在普鲁士蓝纸面上。">蓝晒植物印相</canvas>
+          </div>
+          <div class="envelope for-recipient">
+            <span class="envelope-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <p>请亲启</p>
+            <button id="reveal" type="button">拆开花笺</button>
+          </div>
+          <figcaption class="print-face inscription">
+            <p id="caption" tabindex="-1">今天路过花店，<br>想把整条街寄给你。</p>
+            <p id="byline"></p>
+          </figcaption>
+        </figure>
+        <div class="plate-legend">
+          <span lang="en">Botanical cyanotype</span>
+          <span id="plate-no"></span>
+          <button id="shuffle" type="button" class="quiet-button for-author"><span class="reprint-icon" aria-hidden="true">⟳</span> 换一枝花</button>
+        </div>
+      </section>
+      <section class="writing" aria-label="花笺操作">
+        <div class="fields for-author">
+          <div class="field-title"><label for="note">写给对方</label><span id="length-hint">最多 96 字</span></div>
+          <textarea id="note" rows="2" maxlength="96" aria-describedby="length-hint" placeholder="有什么话想和对方说？" spellcheck="false">今天路过花店，
+想把整条街寄给你。</textarea>
+          <div class="signature-line"><label for="signature">落款</label><input id="signature" type="text" maxlength="20" placeholder="你的名字（选填）" autocomplete="off"></div>
+        </div>
+        <div class="actions">
+          <button id="share" type="button" class="primary for-author"><span class="mail-icon" aria-hidden="true"></span>寄出花笺</button>
+          <button id="compose" type="button" class="primary for-recipient open-copy">我也写一封</button>
+          <button id="save" type="button" class="save-action"><span class="save-icon" aria-hidden="true"></span>存为图片</button>
+        </div>
+        <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <noscript>打开浏览器的 JavaScript，就能生成花枝、写信并存图。</noscript>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
